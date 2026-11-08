@@ -36,6 +36,15 @@ def is_cached(conn: sqlite3.Connection, text: str, language: str, voice: str) ->
     return bool(row) and (config.AUDIO_DIR / row["audio_url"].rsplit("/", 1)[-1]).exists()
 
 
+def cached_url(conn: sqlite3.Connection, text: str, language: str, voice: str) -> str | None:
+    """The saved clip URL, without counting it as a play."""
+    key = _cache_key(text, language, voice)
+    row = conn.execute("SELECT audio_url FROM tts_cache WHERE cache_key = ?", (key,)).fetchone()
+    if row and (config.AUDIO_DIR / row["audio_url"].rsplit("/", 1)[-1]).exists():
+        return row["audio_url"]
+    return None
+
+
 def cached(conn: sqlite3.Connection, text: str, language: str, voice: str) -> str | None:
     """Return a stored clip URL (and count the hit) without calling ElevenLabs."""
     key = _cache_key(text, language, voice)

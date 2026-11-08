@@ -7,6 +7,7 @@ import { useSetting } from '../../hooks/useSetting';
 import { timeAgo } from '../../lib/format';
 import { modelName, ROLE_LABELS } from '../../lib/translate';
 import TeamSection from './TeamSection';
+import VoiceDownload from './VoiceDownload';
 import ChangePasswordForm from '../auth/ChangePasswordForm';
 import Avatar from '../ui/Avatar';
 import Sheet from '../ui/Sheet';
@@ -107,6 +108,7 @@ export default function ProfileSheet({ open, onClose, connectivity }) {
           <SyncIcon size={18} className={syncing ? 'animate-spin' : ''} /> {syncing ? 'Updating…' : 'Update now'}
         </button>
         {error && <p className="pb-3 text-[12px] text-muted text-center">{error}</p>}
+        <VoiceDownload online={connectivity.online} />
       </div>
 
       {!isSupervisor && (

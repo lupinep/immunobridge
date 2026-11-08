@@ -1,7 +1,7 @@
 // ImmunoBridge service worker: keeps the app shell available with no network.
 // API calls are never cached here (offline translation uses the local phrasebook);
 // voice clips are cached so saved audio also plays offline.
-const CACHE = 'immunobridge-shell-v4';
+const CACHE = 'immunobridge-shell-v5';
 const AUDIO_CACHE = 'immunobridge-audio-v1';
 
 self.addEventListener('install', (event) => {
@@ -27,7 +27,9 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return;
 
   // Voice clips have unique, never-reused file names: keep them for offline playback.
-  if (url.pathname.startsWith('/static/audio/')) {
+  // Range requests (Safari media) go to the network; the app plays stored
+  // clips from Cache Storage itself when offline.
+  if (url.pathname.startsWith('/static/audio/') && !req.headers.has('range')) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then((cache) => cache.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok) cache.put(req, res.clone());

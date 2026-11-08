@@ -9,6 +9,7 @@ A 10-minute live demo, where each thesis claim lives in the code, and answers to
 1. **Keys.** `backend/.env` has a working `GROQ_API_KEY` (and `ELEVENLABS_API_KEY` if you have it). Open the app, then **Profile → Services**: AI translation and Voice input should both say **Ready**.
 2. **Get the Hausa checked.** In **Profile → Team → Add a person**, create a *Hausa reviewer* account for your Hausa speaker and give them the username and password shown. They use the **Check** screen to approve or fix each draft. More checked phrases make the BLEU test stronger, because it currently runs on only 6.
 3. **Record a few native voices.** On the Check screen, use "Record my voice saying it" for 3–5 common phrases. Playing a real Hausa voice during the demo is memorable.
+3a. **Download voices on each phone.** Profile → Hausa voices → **Download**, so Hausa plays offline in a real voice (the app never reads Hausa with the phone's robotic voice).
 3b. **Prepare voices.** In **Insights → Prepare voices**, create the ElevenLabs audio for every checked phrase so nothing has to load in front of the panel. The first clip takes about 6 seconds; saved ones play instantly.
 3c. **Technical details.** Turn **Profile → Show technical details** *on* for the defence (timings, model, sources), and leave it *off* on phones you give to health workers.
 4. **Run the evaluations once.** Go to **Insights → Run BLEU test**, and record 3–5 WER samples, so the numbers are already on screen.

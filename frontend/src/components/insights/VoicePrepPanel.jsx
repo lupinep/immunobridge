@@ -36,7 +36,7 @@ export default function VoicePrepPanel() {
         setStatus((all) => ({ ...all, [voice]: { ...all[voice], ready: r.ready, total: r.total } }));
         remaining = r.remaining;
       }
-      setMessage('All checked phrases now have a saved voice.');
+      setMessage('Every phrase now has a saved voice. Health workers can download them in Profile.');
     } catch (err) {
       setMessage(err.message);
     } finally {
@@ -50,8 +50,8 @@ export default function VoicePrepPanel() {
     <section className="glass rounded-4xl p-5">
       <h2 className="text-[17px] font-semibold tracking-tight">Prepare voices</h2>
       <p className="text-[12.5px] text-muted mt-0.5 leading-snug">
-        Creates the Hausa audio for every checked phrase now, so nothing has to load during a visit or a demo.
-        Each clip is made once; phrases with a recorded voice are skipped.
+        Creates the Hausa audio for every phrase health workers say, so it never has to load during a visit and
+        phones can download it for offline use. Each clip is made once; phrases recorded by a Hausa speaker are skipped.
       </p>
       {available === false && <Notice tone="ochre" className="mt-3">Add ELEVENLABS_API_KEY to backend/.env first.</Notice>}
       <div className="mt-4 space-y-3">

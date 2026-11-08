@@ -5,8 +5,14 @@ import { useSetting } from '../../hooks/useSetting';
 import { describePlain, describeSource, SPEAKERS, TARGET_LANGUAGES } from '../../lib/translate';
 import AudioButton from '../ui/AudioButton';
 
-const VOICE = { native: 'Native voice', elevenlabs: 'ElevenLabs', 'elevenlabs-cached': 'Saved voice', browser: 'Phone voice' };
+const VOICE = { native: 'Native voice', elevenlabs: 'ElevenLabs', 'elevenlabs-cached': 'Saved voice', browser: 'Phone voice', unavailable: 'No voice' };
 const TONE = { brand: 'text-brand', ochre: 'text-ochre', muted: 'text-stone' };
+
+// Plain explanation when no saved Hausa voice could be played.
+const connectivityHint = () =>
+  typeof navigator !== 'undefined' && !navigator.onLine
+    ? 'Voice not saved on this phone. Download voices when online.'
+    : 'Voice not ready yet. Tap play again.';
 
 function Typing() {
   return (
@@ -68,6 +74,11 @@ export default function MessageBubble({ message, autoPlay }) {
               <div className="min-w-0 flex-1">
                 {info && technical && <p className={`meta ${TONE[info.tone]}`}>{info.label}{voice ? ` · ${VOICE[voice]}` : ''}</p>}
                 {info && !technical && <p className={`text-[12px] font-medium ${TONE[info.tone]}`}>{info.label}</p>}
+                {voice === 'unavailable' && (
+                  <p className="text-[12px] font-medium text-ochre mt-0.5">
+                    {connectivityHint()}
+                  </p>
+                )}
                 {needsReview && <p className="meta text-ochre mt-0.5">Not yet checked</p>}
                 {technical && result.learned && <p className="meta text-brand mt-0.5">Saved to phrasebook · instant next time</p>}
               </div>

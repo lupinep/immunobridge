@@ -394,6 +394,27 @@ class VoiceTests(ApiTestCase):
             self.assertEqual(fake_sdk.return_value.text_to_speech.convert.call_count, calls)
         self.assertEqual(self.client.post("/api/voices/prepare", headers=self.worker).status_code, 403)
 
+    def test_manifest_lists_saved_clips_for_offline_and_never_generates(self):
+        fake_sdk = mock.MagicMock()
+        fake_sdk.return_value.text_to_speech.convert.return_value = b"ID3-fake"
+        with mock.patch.object(config, "ELEVENLABS_API_KEY", "test"), \
+             mock.patch.dict(config.ELEVENLABS_VOICES, {"female": None, "male": "nafiu-id"}), \
+             mock.patch.dict("sys.modules", {"elevenlabs": mock.MagicMock(ElevenLabs=fake_sdk)}):
+            before = self.client.get("/api/voices/manifest?voice=male", headers=self.worker).json()
+            calls = fake_sdk.return_value.text_to_speech.convert.call_count
+            self.client.post("/api/voices/prepare?voice=male&limit=2", headers=self.boss)
+            after = self.client.get("/api/voices/manifest?voice=male", headers=self.worker).json()
+            # unchecked phrases are prepared too (no gaps that would need a fallback voice)
+            status = self.client.get("/api/voices/status?voice=male", headers=self.boss).json()
+            # the female voice is not set, so it resolves to the same Nafiu clips
+            female = self.client.get("/api/voices/manifest?voice=female", headers=self.worker).json()
+        self.assertEqual(len(after["items"]), len(before["items"]) + 2)
+        self.assertEqual(after["missing"], before["missing"] - 2)
+        self.assertEqual(fake_sdk.return_value.text_to_speech.convert.call_count, calls + 2)
+        self.assertGreater(status["total"], 30)
+        self.assertEqual(len(female["items"]), len(after["items"]))
+        self.assertTrue(all(i["url"].startswith("/static/audio/") for i in after["items"]))
+
 
 class MetricsTests(ApiTestCase):
     def test_metrics_and_evaluations_are_supervisor_only(self):
