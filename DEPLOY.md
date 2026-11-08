@@ -57,7 +57,7 @@ Settings already in `render.yaml`: Python 3.12, production mode (API docs hidden
 ## 2. Deploy the app on Netlify
 
 1. Sign in at **netlify.com** with GitHub, then **Add new site → Import an existing project**, and pick the repository.
-2. Netlify reads [`netlify.toml`](netlify.toml): base directory `frontend`, build `npm ci && npm run build`, Node 20. Don't change these.
+2. Netlify reads [`netlify.toml`](netlify.toml): base directory `frontend`, build `npm ci && npm run build`, Node 22, and the Next.js runtime plugin. Don't change these.
 3. Before the first deploy, open **Site configuration → Environment variables** and add:
    - `BACKEND_URL` = your Render address from step 1.5, with **no** trailing slash and **no** `/api`.
 4. **Deploy.** When it finishes, open the `https://<name>.netlify.app` address.

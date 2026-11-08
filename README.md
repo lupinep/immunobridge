@@ -83,7 +83,7 @@ cp .env.example .env          # add GROQ_API_KEY / ELEVENLABS_API_KEY for AI fea
 python main.py                # reloads on code and .env changes
 ```
 
-**Frontend** (Node 18+)
+**Frontend** (Node 20.9+; Node 22 LTS recommended)
 
 ```bash
 cd frontend
