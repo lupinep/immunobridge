@@ -15,6 +15,7 @@ A 10-minute live demo, where each thesis claim lives in the code, and answers to
 4. **Run the evaluations once.** Go to **Insights → Run BLEU test**, and record 3–5 WER samples, so the numbers are already on screen.
 5. **Warm the phrasebook.** Translate the sentences you will use in the demo once, so step 3 below shows the "AI → instant" effect on a *new* sentence of your choice.
 6. **Phone.** Install the app on your phone (browser menu → *Add to Home screen*). Voice needs HTTPS on a phone: run `ngrok http 3000` and open the https link. Charge the phone and turn auto-lock off.
+6b. **Presenting from the laptop.** Stop any running servers, then run `./run-local.sh present` and open http://localhost:3000. Use Chrome's device toolbar (Ctrl+Shift+M) to show the phone layout on the projector.
 7. **Backup plan.** If the venue Wi-Fi fails, that's your offline demo (step 6). Keep a short screen recording of the full demo just in case.
 
 ---

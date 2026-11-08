@@ -1,0 +1,9 @@
+{
+  // Tailwind's @tailwind / @apply are processed at build time; VS Code's plain
+  // CSS checker doesn't know them, so don't flag them.
+  "css.lint.unknownAtRules": "ignore",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "frontend/.next-*": true
+  }
+}

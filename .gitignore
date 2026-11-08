@@ -21,8 +21,9 @@ frontend/.next-*/
 frontend/out/
 frontend/.netlify/
 
-# Editors / OS
-.vscode/
+# Editors / OS (shared project settings are kept)
+.vscode/*
+!.vscode/settings.json
 .idea/
 .DS_Store
 

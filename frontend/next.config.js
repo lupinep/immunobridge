@@ -22,6 +22,8 @@ const nextConfig = {
   // Netlify/Vercel need the default output; Docker/VPS can opt in to standalone.
   ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
   poweredByHeader: false,
+  // Don't generate AGENTS.md (notes for AI coding tools) when running `next dev`.
+  agentRules: false,
   async rewrites() {
     return [
       { source: '/api/:path*', destination: `${BACKEND}/api/:path*` },

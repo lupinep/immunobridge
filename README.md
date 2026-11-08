@@ -73,6 +73,17 @@ frontend/src/
 
 ## Running it
 
+**Quickest (on this laptop):**
+
+```bash
+./run-local.sh            # development: reloads while you edit
+./run-local.sh present    # presentation: fast production build with offline support
+```
+
+Then open http://localhost:3000. Ctrl+C stops both the API and the app. The script needs Node.js 20.9+ (`nvm install 22`) and the backend virtual environment described below. For a presentation, use `present` mode: it's faster, and the microphone and offline features work on `localhost`.
+
+### Step by step
+
 **Backend** (Python 3.10+)
 
 ```bash
