@@ -1,0 +1,11 @@
+# Netlify: the ImmunoBridge app (Next.js). The API runs separately (see render.yaml).
+# In Netlify → Site configuration → Environment variables, set:
+#   BACKEND_URL = https://<your-render-service>.onrender.com
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"

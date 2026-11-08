@@ -1,0 +1,36 @@
+# Render Blueprint: the ImmunoBridge API (FastAPI + SQLite).
+# The disk keeps the database and voice clips across deploys and restarts.
+# Secrets marked `sync: false` are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: immunobridge-api
+    runtime: python
+    rootDir: backend
+    plan: starter            # persistent disks need a paid instance
+    region: frankfurt        # closest Render region to Nigeria
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    disk:
+      name: immunobridge-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: IMMUNOBRIDGE_ENV
+        value: production
+      - key: IMMUNOBRIDGE_DB
+        value: /var/data/immunobridge.db
+      - key: IMMUNOBRIDGE_STATIC_DIR
+        value: /var/data/static
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_v3
+      - key: ELEVENLABS_VOICE_MALE
+        sync: false
+      - key: ELEVENLABS_VOICE_FEMALE
+        sync: false

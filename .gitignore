@@ -1,0 +1,30 @@
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+backend/venv/
+.venv/
+
+# Data created at runtime (lives on the server's disk, not in git)
+backend/immunobridge.db
+backend/immunobridge.db-*
+backend/static/audio/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/.next-*/
+frontend/out/
+frontend/.netlify/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Thesis document (keep private unless you choose to share it)
+*.docx

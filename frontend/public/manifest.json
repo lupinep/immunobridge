@@ -1,0 +1,22 @@
+{
+  "name": "ImmunoBridge",
+  "short_name": "ImmunoBridge",
+  "description": "Clinical English ↔ Hausa translation for immunization campaigns",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E5F3EF",
+  "theme_color": "#E5F3EF",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait"
+}
