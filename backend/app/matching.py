@@ -61,6 +61,40 @@ def clinical_signature(normalized: str) -> tuple[frozenset[str], bool]:
     return numbers, negated
 
 
+# Words whose presence or absence does not change the clinical meaning.
+FILLER_WORDS = {
+    # English
+    "a", "an", "the", "please", "kindly", "and", "so", "now", "just", "very", "really",
+    "is", "are", "be", "it", "this", "that", "these", "those", "of", "to", "for", "with",
+    # Hausa
+    "da", "a", "na", "ta", "ne", "ce", "shin", "fa", "kuma", "don", "allah",
+}
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Same word allowing a small spelling slip in longer words (vacinate/vaccinate)."""
+    return a == b or (min(len(a), len(b)) >= 5 and similarity(a, b) >= 85)
+
+
+def meaning_preserved(query: str, candidate: str) -> bool:
+    """
+    A fuzzy match is only safe if the two sentences differ by spelling,
+    punctuation or filler words. Any other word that differs (four days vs
+    four weeks, high vs mild fever, arm vs thigh) means a different
+    instruction, so the cached translation must not be reused.
+    """
+    if clinical_signature(query) != clinical_signature(candidate):
+        return False
+    q_words, c_words = query.split(), candidate.split()
+    for words, others in ((q_words, c_words), (c_words, q_words)):
+        for word in words:
+            if word in FILLER_WORDS:
+                continue
+            if not any(_same_word(word, other) for other in others):
+                return False
+    return True
+
+
 def find_best_match(conn: sqlite3.Connection, text: str, source_lang: str) -> tuple[dict | None, int]:
     """Return the closest cached phrase for `text` and its score, or (None, best_score)."""
     column = LANGUAGE_COLUMNS[source_lang]
@@ -72,7 +106,7 @@ def find_best_match(conn: sqlite3.Connection, text: str, source_lang: str) -> tu
     for row in conn.execute(f"SELECT * FROM phrases WHERE {column} IS NOT NULL"):  # noqa: S608
         candidate = normalize(row[column])
         score = similarity(query, candidate)
-        if score < 100 and clinical_signature(candidate) != signature:
+        if score < 100 and (score < config.FUZZY_THRESHOLD or not meaning_preserved(query, candidate)):
             continue
         if score > best_score:
             best, best_score = dict(row), score

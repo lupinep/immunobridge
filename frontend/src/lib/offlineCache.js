@@ -42,6 +42,29 @@ function similarity(a, b) {
   return Math.round((200 * prev[b.length]) / (a.length + b.length));
 }
 
+// Same rule as the server (backend/app/matching.py): a near-match is only
+// reused if the sentences differ by spelling, punctuation or filler words.
+const FILLER_WORDS = new Set([
+  'a', 'an', 'the', 'please', 'kindly', 'and', 'so', 'now', 'just', 'very', 'really',
+  'is', 'are', 'be', 'it', 'this', 'that', 'these', 'those', 'of', 'to', 'for', 'with',
+  'da', 'na', 'ta', 'ne', 'ce', 'shin', 'fa', 'kuma', 'don', 'allah',
+]);
+
+const sameWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 5 && similarity(a, b) >= 85);
+
+function meaningPreserved(query, candidate) {
+  if (signature(query) !== signature(candidate)) return false;
+  const q = query.split(' ');
+  const c = candidate.split(' ');
+  for (const [words, others] of [[q, c], [c, q]]) {
+    for (const word of words) {
+      if (FILLER_WORDS.has(word)) continue;
+      if (!others.some((other) => sameWord(word, other))) return false;
+    }
+  }
+  return true;
+}
+
 export function loadPhrases() {
   try {
     return JSON.parse(localStorage.getItem(PHRASES_KEY) || '[]');
@@ -78,7 +101,6 @@ export async function syncPhrases() {
 export function translateOffline(text, sourceLang, targetLang) {
   const started = performance.now();
   const query = normalize(text);
-  const sig = signature(query);
   let best = null;
   let bestScore = 0;
 
@@ -87,7 +109,7 @@ export function translateOffline(text, sourceLang, targetLang) {
     if (!candidate) continue;
     const norm = normalize(candidate);
     const score = similarity(query, norm);
-    if (score < 100 && signature(norm) !== sig) continue;
+    if (score < 100 && (score < THRESHOLD || !meaningPreserved(query, norm))) continue;
     if (score > bestScore) {
       best = phrase;
       bestScore = score;

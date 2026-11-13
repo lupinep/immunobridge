@@ -160,6 +160,17 @@ class TranslationTests(ApiTestCase):
     def test_negation_flip_is_never_matched(self):
         self.assertFalse(self.translate("Do apply herbs and rub the injection site.")["cache_hit"])
 
+    def test_different_time_unit_or_severity_is_never_matched(self):
+        self.assertFalse(self.translate(SEED_DOSE.replace("four weeks", "four days"))["cache_hit"])
+        mild = "Your child may experience a mild fever after the injection, which is completely normal."
+        self.assertFalse(self.translate(mild.replace("mild", "high"))["cache_hit"])
+        arm = "The measles vaccine is given as an injection in the arm."
+        self.assertFalse(self.translate(arm.replace("arm", "thigh"))["cache_hit"])
+
+    def test_small_spelling_slip_and_filler_words_still_hit(self):
+        self.assertTrue(self.translate("May we vacinate your child today")["cache_hit"])
+        self.assertTrue(self.translate("Please, may we vaccinate your child today?")["cache_hit"])
+
     def test_punctuation_and_case_variants_still_hit(self):
         variant = "please bring your childs immunization card for the next dose in four weeks"
         self.assertTrue(self.translate(variant)["cache_hit"])
