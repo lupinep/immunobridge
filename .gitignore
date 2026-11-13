@@ -29,3 +29,7 @@ frontend/.netlify/
 
 # Thesis document (keep private unless you choose to share it)
 *.docx
+
+# Office lock files
+.~lock.*
+DEFENCE.md
